@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VELIX - Achetez Malin, Vivez Mieux</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+        :root{
+            --bleu:#007bff;
+            --oranj:#ff7700;
+            --nwa:#121212;
+            --blan:#ffffff;
+            --gris:#f8f9fa;
+            --fonce:#1a1a2e;
+            --rouge:#dc3545;
+            --vert:#28a745;
+            --lonbra: 0 4px 12px rgba(0,0,0,0.08);
+            --lonbra-fò: 0 6px 20px rgba(0,0,0,0.15);
+        }
+        body{
+            background:var(--gris);
+            color:var(--nwa);
+            min-height:100vh;
+            display:flex;
+            flex-direction:column;
+            line-height:1.6;
+        }
+        /* Top Bar */
+        .top-bar{
+            background:var(--fonce);
+            color:var(--blan);
+            padding:10px 5%;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            flex-wrap:wrap;
+            gap:12px;
+            font-size:14px;
+        }
+        .auth-links a{
+            color:var(--blan);
+            text-decoration:none;
+            margin-left:20px;
+            font-weight:500;
+            transition:color 0.3s ease;
+        }
+        .auth-links a:hover{color:var(--oranj);}
+        .auth-links a:last-child{
+            background:var(--oranj);
+            padding:6px 14px;
+            border-radius:5px;
+            transition:background 0.3s ease;
+        }
+        .auth-links a:last-child:hover{background:#e66a00;}
+
+        /* Header ak Rechèch */
+        header{
+            background:var(--blan);
+            padding:15px 5%;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            position:sticky;
+            top:0;
+            z-index:999;
+            box-shadow:var(--lonbra);
+            flex-wrap:wrap;
+            gap:15px;
+        }
+        .logo{
+            font-size:30px;
+            font-weight:bold;
+            letter-spacing:1px;
+        }
+        .logo span:first-child{color:var(--bleu);}
+        .logo span:last-child{color:var(--oranj);}
+
+        /* 🔴 BA RECHÈCH LA NOUVO */
+        .search-container{
+            flex:1;
+            max-width:500px;
+            position:relative;
+            margin:0 20px;
+        }
+        #searchInput{
+            width:100%;
+            padding:12px 20px 12px 45px;
+            border:2px solid #e0e0e0;
+            border-radius:30px;
+            font-size:15px;
+            transition:border-color 0.3s, box-shadow 0.3s;
+        }
+        #searchInput:focus{
+            outline:none;
+            border-color:var(--bleu);
+            box-shadow:0 0 0 4px rgba(0,123,255,0.1);
+        }
+        .search-container i{
+            position:absolute;
+            left:16px;
+            top:50%;
+            transform:translateY(-50%);
+            color:#888;
+            font-size:18px;
+        }
+        #searchResults{
+            position:absolute;
+            top:calc(100% + 8px);
+            left:0;
+            right:0;
+            background:white;
+            border-radius:10px;
+            box-shadow:var(--lonbra-fò);
+            max-height:350px;
+            overflow-y:auto;
+            z-index:100;
+            display:none;
+        }
+        #searchResults div{
+            padding:12px 18px;
+            cursor:pointer;
+            border-bottom:1px solid #f0f0f0;
+            transition:background 0.2s;
+        }
+        #searchResults div:hover{background:#f8f9fa; color:var(--bleu);}
+        #searchResults .no-result{color:#666; font-style:italic; text-align:center; padding:20px;}
+
+        .nav-actions{
+            display:flex;
+            gap:22px;
+            font-size:24px;
+            align-items:center;
+        }
+        .nav-actions i{cursor:pointer; transition:color 0.3s ease;}
+        .nav-actions i:hover{color:var(--oranj);}
+        .menu-btn{display:none;}
+
+        /* Navigasyon */
+        nav{
+            background:var(--blan);
+            padding:12px 5%;
+            border-bottom:1px solid #eaeaea;
+            box-shadow:0 2px 4px rgba(0,0,0,0.03);
+        }
+        nav ul{
+            display:flex;
+            gap:30px;
+            list-style:none;
+            flex-wrap:wrap;
+        }
+        nav a{
+            text-decoration:none;
+            color:var(--nwa);
+            font-weight:500;
+            font-size:16px;
+            padding:6px 0;
+            border-bottom:2px solid transparent;
+            transition:all 0.3s ease;
+        }
+        nav a:hover, nav a.active{color:var(--bleu); border-bottom-color:var(--bleu);}
+
+        /* Banyè */
+        .banner{
+            background:linear-gradient(135deg, #e3f2fd, #f3e5f5);
+            padding:70px 5%;
+            text-align:center;
+        }
+        .banner h1{
+            font-size:40px;
+            margin-bottom:18px;
+            line-height:1.3;
+        }
+        .banner h1 span{color:var(--bleu);}
+        .banner p{font-size:19px; margin-bottom:30px; max-width:750px; margin:auto; color:#444;}
+        .btn{
+            padding:13px 32px;
+            border:none;
+            border-radius:8px;
+            font-size:17px;
+            font-weight:600;
+            cursor:pointer;
+            text-decoration:none;
+            display:inline-block;
+            transition:background 0.3s ease, transform 0.2s;
+        }
+        .btn:hover{transform:translateY(-2px);}
+        .btn-orange{background:var(--oranj); color:var(--blan); margin-right:15px;}
+        .btn-orange:hover{background:#e66a00;}
+        .btn-blue{background:var(--bleu); color:var(--blan);}
+        .btn-blue:hover{background:#0056b3;}
+        .btn-green{background:var(--vert); color:var(--blan);}
+        .btn-green:hover{background:#218838;}
+
+        /* Seksyon Jeneral */
+        .section{padding:50px 5%; flex:1;}
+        .section-title{
+            text-align:center;
+            font-size:32px;
+            margin-bottom:40px;
+            color:var(--fonce);
+            position:relative;
+        }
+        .section-title::after{
+            content:"";
+            width:70px;
+            height:4px;
+            background:linear-gradient(90deg, var(--bleu), var(--oranj));
+            position:absolute;
+            bottom:-10px;
+            left:50%;
+            transform:translateX(-50%);
+            border-radius:2px;
+        }
+        .grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit, minmax(270px, 1fr));
+            gap:30px;
+        }
+        /* Kat Pwodwi */
+        .product-card{
+            background:var(--blan);
+            border-radius:12px;
+            overflow:hidden;
+            box-shadow:var(--lonbra);
+            transition:transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .product-card:hover{transform:translateY(-8px); box-shadow:var(--lonbra-fò);}
+        .product-img{
+            width:100%;
+            height:230px;
+            background:#e9ecef;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-size:65px;
+            color:#adb5bd;
+            transition:background 0.3s;
+        }
+        .product-card:hover .product-img{background:#dee2e6;}
+        .product-info{padding:20px;}
+        .product-name{font-weight:bold; font-size:19px; margin-bottom:10px; color:#222;}
+        .price{
+            color:var(--oranj);
+            font-size:24px;
+            font-weight:bold;
+            margin-bottom:15px;
+        }
+        .old-price{text-decoration:line-through; color:#888; font-size:16px; margin-left:12px; font-weight:normal;}
+        .product-actions{display:flex; gap:12px; margin-top:15px;}
+        .product-actions .btn{flex:1; padding:10px; font-size:15px; border-radius:6px;}
+
+        /* Panier */
+        .cart-sidebar{
+            position:fixed;
+            top:0;
+            right:-420px;
+            width:380px;
+            height:100vh;
+            background:var(--blan);
+            box-shadow:-5px 0 20px rgba(0,0,0,0.15);
+            transition:right 0.3s ease;
+            z-index:1000;
+            padding:25px;
+            overflow-y:auto;
+        }
+        .cart-sidebar.open{right:0;}
+        .cart-header{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:25px;
+            border-bottom:1px solid #eee;
+            padding-bottom:15px;
+        }
+        .close-cart{font-size:26px; cursor:pointer; color:#666; transition:color 0.2s;}
+        .close-cart:hover{color:var(--rouge);}
+        .cart-item{
+            display:flex;
+            gap:12px;
+            padding:15px 0;
+            border-bottom:1px solid #f0f0f0;
+        }
+        .cart-item-img{
+            width:65px;
+            height:65px;
+            background:#e9ecef;
+            border-radius:6px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+        }
+        .cart-item-info{flex:1;}
+        .remove-item{color:var(--rouge); cursor:pointer; font-size:15px; font-weight:500;}
+        .cart-total{
+            margin-top:25px;
+            font-size:22px;
+            font-weight:bold;
+            text-align:right;
+            color:var(--oranj);
+        }
+
+        /* Modal */
+        .modal{
+            display:none;
+            position:fixed;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            background:rgba(0,0,0,0.7);
+            z-index:2000;
+            align-items:center;
+            justify-content:center;
+            padding:15px;
+        }
+        .modal.active{display:flex;}
+        .modal-content{
+            background:var(--blan);
+            padding:35px;
+            border-radius:15px;
+            max-width:500px;
+            width:100%;
+            max-height:92vh;
+            overflow-y:auto;
+            position:relative;
+            box-shadow:var(--lonbra-fò);
+        }
+        .close-modal{
+            position:absolute;
+            top:18px;
+            right:22px;
+            font-size:30px;
+            cursor:pointer;
+            color:#666;
+            transition:color 0.2s;
+        }
+        .close-modal:hover{color:var(--rouge);}
+        .modal h2{text-align:center; margin-bottom:25px; color:var(--fonce); font-size:24px;}
+        .form-group{margin-bottom:18px;}
+        .form-group label{display:block; margin-bottom:6px; font-weight:500; font-size:15px;}
+        .form-group input, .form-group select, .form-group textarea{
+            width:100%;
+            padding:12px;
+            border:1px solid #ddd;
+            border-radius:8px;
+            font-size:16px;
+            transition:border-color 0.2s;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus{
+            outline:none;
+            border-color:var(--bleu);
+            box-shadow:0 0 0 4px rgba(0,123,255,0.08);
+        }
+        .form-link{text-align:center; margin-top:20px; font-size:15px;}
+        .form-link a{color:var(--bleu); text-decoration:none; font-weight:500;}
+
+        .payment-option{
+            border:2px solid #e0e0e0;
+            border-radius:10px;
+            padding:18px;
+            margin:15px 0;
+            cursor:pointer;
+            transition:all 0.3s ease;
+        }
+        .payment-option.active{border-color:var(--bleu); background:#e3f2fd;}
+        .payment-option:hover{border-color:#b3d7ff;}
+        .payment-option i{font-size:26px; margin-right:12px; color:var(--bleu);}
+        .payment-info{margin-top:18px; padding:15px; background:#f8f9fa; border-radius:8px; display:none; font-size:15px; border-left:4px solid var(--bleu);}
+        .confirmation-box{
+            text-align:center;
+            padding:30px;
+            display:none;
+        }
+        .confirmation-box i{font-size:65px; color:var(--vert); margin-bottom:20px;}
+        .confirmation-box h3{color:var(--vert); margin-bottom:15px; font-size:26px;}
+
+        /* Pye Paj */
+        footer{
+            background:var(--fonce);
+            color:var(--blan);
+            padding:50px 5%;
+            margin-top:auto;
+        }
+        .footer-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
+            gap:35px;
+            margin-bottom:30px;
+        }
+        .footer-col h3{margin-bottom:20px; color:var(--oranj); font-size:20px;}
+        .footer-col p, .footer-col a{
+            color:#ccc;
+            text-decoration:none;
+            line-height:1.9;
+            font-size:15px;
+        }
+        .footer-col a:hover{color:var(--bleu);}
+        .footer-col i{margin-right:10px; color:var(--bleu); width:20px; text-align:center;}
+        .copyright{
+            text-align:center;
+            padding-top:25px;
+            border-top:1px solid #333;
+            color:#888;
+            font-size:14px;
+        }
+
+        /* 📱 Konpatib ak Telefòn */
+        @media(max-width:768px){
+            header{padding:12px 4%;}
+            .search-container{order:3; margin:10px 0; max-width:100%;}
+            .menu-btn{display:block; font-size:26px;}
+            nav{display:none; border-top:1px solid #eee;}
+            nav.active{display:block; position:absolute; top:100%; left:0; right:0; background:var(--blan);}
+            nav ul{flex-direction:column; padding:20px; gap:15px;}
+            .banner h1{font-size:30px;}
+            .cart-sidebar{width:100%; right:-100%;}
+            .top-bar{flex-direction:column; text-align:center; gap:8px;}
+            .auth-links a{margin:0 10px;}
+        }
+    </style>
+</head>
+<body>
+
+<!-- Tèt Bar -->
+<div class="top-bar">
+    <div><i class="fas fa-truck"></i> Livraison partout en Haïti - Cap‑Haïtien & tout l'intérieur</div>
+    <div class="auth-links">
+        <a href="#" id="openLogin"><i class="fas fa-sign-in-alt"></i> Connexion</a>
+        <a href="#" id="openRegister"><i class="fas fa-user-plus"></i> Inscription</a>
+    </div>
+</div>
+
+<!-- Header Ak Rechèch -->
+<header>
+    <div class="logo"><span>VEL</span><span>IX</span></div>
+
+    <!-- 🔴 BA RECHÈCH LA -->
+    <div class="search-container">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Chache pwodwi... (eg: telefòn, mayo, soulye)">
+        <div id="searchResults"></div>
+    </div>
+
+    <div class="nav-actions">
+        <i class="fas fa-heart" title="Favori"></i>
+        <i class="fas fa-shopping-cart" id="cartBtn" title="Panier"></i>
+        <i class="fas fa-user" id="openLogin2" title="Kont"></i>
+        <i class="fas fa-bars menu-btn" id="menuBtn" title="Menu"></i>
+    </div>
+</header>
+
+<nav id="mainNav">
+    <ul>
+        <li><a href="#accueil" class="active">Accueil</a></li>
+        <li><a href="#boutique">Boutique / Vêtements</a></li>
+        <li><a href="#telephones">Téléphones</a></li>
+        <li><a href="#ordinateurs">Ordinateurs</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- Banyè -->
+<section class="banner" id="accueil">
+    <h1>Achetez malin, <br>Vivez mieux avec <span>Velix</span></h1>
+    <p>Des milliers de produits de qualité au meilleur prix. Livraison rapide, paiement sécurisé et suivi de commande automatique.</p>
+    <a href="#boutique" class="btn btn-orange">Voir la boutique</a>
+    <a href="#contact" class="btn btn-blue">Nous contacter</a>
+</section>
+
+<!-- Boutique -->
+<section class="section" id="boutique">
+    <h2 class="section-title">👕 Boutique - T‑shirts & Chaussures</h2>
+    <div class="grid products-grid">
+        <div class="product-card" data-name="t-shirt classique velix blanc">
+            <div class="product-img"><i class="fas fa-tshirt"></i></div>
+            <div class="product-info">
+                <div class="product-name">T‑shirt classique Velix - Blanc</div>
+                <div class="price">1 200 HTG <span class="old-price">1 500 HTG</span></div>
+                <div class="product-actions">
+                    <button class="btn btn-blue add-cart" data-name="T‑shirt classique Velix - Blanc" data-price="1200">Ajouter</button>
+                    <button class="btn btn-orange buy-now">Acheter</button>
+                </div>
+            </div>
+        </div>
+        <div class="product-card" data-name="t-shirt sport noir bleu">
+            <div class="product-img"><i class="fas fa-tshirt"></i></div>
+            <div class="product-info">
+                <div class="product-name">T‑shirt sport - Noir / Bleu</div>
+                <div class="price">1 400 HTG <span class="old-price">1 800 HTG</span></div>
+                <div class="product-actions">
+                    <button class="btn btn-blue add-cart" data-name="T‑shirt sport - Noir / Bleu" data-price="1400">Ajouter</button>
+                    <button class="btn btn-orange buy-now">Acheter</button>
+                </div>
+            </div>
+        </div>
+        <div class="product-card" data-name="chaussure de sport confortable">
+            <div class="product-img"><i class="fas fa-shoe-prints"></i></div>
+            <div class="product-info">
+                <div class="product-name">Chaussure de sport - Confortable</div>
+                <div class="price">3 500 HTG <span class="old-price">4 200 HTG</span></div>
+                <div class="product-actions">
+                    <button class="btn btn-blue add-cart" data-name="Chaussure de sport - Confortable" data-price="3500">Ajouter</button>
+                    <button class="btn btn-orange buy-now">Acheter</button>
+                </div>
+            </div>
+        </div>
+        <div class="product-card" data-name="chaussure classique cuir">
+            <div class="product-img"><i class="fas fa-shoe-prints"></i></div>
+            <div class="product-info">
+                <div class="product-name">Chaussure classique - Cuir</div>
+                <div class="price">4 800 HTG <span class="old-price">5 500 HTG</span></div>
+                <div class="product-actions">
+                    <button class="btn btn-blue add-cart" data-name="Chaussure classique - Cuir" data-price="4800">Ajouter</button>
+                    <button class="btn btn-orange buy-now">Acheter</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Telephones -->
+<section class="section" id="telephones">
+    <h2 class="section-title">📱 Téléphones</h2>
+    <div class="grid products-grid">
+        <div class="product-card" data-name="iphone 12 pro 128go">
+            <div class="product-img"><i class="fab fa-apple"></i></div>
+            <div class="product-info">
+                <div class="product-name">iPhone 12 Pro - 128 Go</div>
+                <div class="price">32 000 HTG <span class="old-price">38 000 HTG</span></div>
+                <div class="product-actions">
+                    <button class="btn btn-blue add-cart" data-name="iPhone 12 Pro - 128 Go" data-price="32000">Ajouter</button>
+                    <button class="btn btn-orange buy-now">Acheter</button>
+                </div>
+            </div>
+        </div>
+        <div class="product-card" data-name="iphone 17 256go">
+            <div class="product-img"><i class="fab fa-apple"></i></div>
+            <div class="product-info">
+                <div class="product-name">iPhone 17 - 256 Go</div>
+                <div class="price">85 000 HTG <span class="old-price">95 000 HTG</span></div>
+                <div class="product-actions">
+                    <button class="btn btn-blue add-cart" data-name="iPhone 17 - 256 Go" data-price="85000">Ajouter</button>
+                    <button class="btn btn-orange buy-now">Acheter</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Ordinateurs -->
+<section class="section" id="ordinateurs">
+    <h2 class="section-title">💻 Ordinateurs</h2>
+    <div class="grid products-grid">
+        <div class="product-card" data-name="ordinateur portable 8go ram 256go ssd">
+            <div class="product-img"><i class="fas fa-laptop"></i></div>
+            <div class="product-info">
+                <div class="product-name">Ordinateur portable - 8 Go RAM / 256 Go SSD</div>
+                <div class="price">28 500 HTG <span class="old-price">34 000 HTG</span></div>
+                <div class="product-actions">
+                    <button class="btn btn-blue add-cart" data-name="Ordinateur portable - 8 Go RAM / 256 Go SSD" data-price="28500">Ajouter</button>
+                    <button class="btn btn-orange buy-now">Acheter</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Panier -->
+<div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+        <h3>Mon panier <i class="fas fa-shopping-cart"></i></h3>
+        <span class="close-cart" id="closeCart">&times;</span>
+    </div>
+    <div id="cartList">
+        <p style="text-align:center; color:#888; padding:25px;">Votre panier est vide</p>
+    </div>
+    <div class="cart-total">Total: <span id="cartTotal">0</span> HTG</div>
+    <button class="btn btn-orange" style="width:100%; margin-top:20px;" id="checkoutBtn">Passer la commande</button>
+</div>
+
+<!-- Modal Login -->
+<div class="modal" id="loginModal">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <h2><i class="fas fa-sign-in-alt"></i> Connexion</h2>
+        <form id="loginForm">
+            <div class="form-group">
+                <label>Adresse email ou téléphone</label>
+                <input type="text" required placeholder="ex: vous@email.com ou +509 37 XX XX XX">
+            </div>
+            <div class="form-group">
+                <label>Mot de passe</label>
+                <input type="password" required placeholder="Votre mot de passe">
+            </div>
+            <button type="submit" class="btn btn-blue" style="width:100%;">Se connecter</button>
+            <div class="form-link">
+                Pas encore de compte ? <a href="#" id="goToRegister">Cliquez ici pour s'inscrire</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Inscription -->
+<div class="modal" id="registerModal">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <h2><i class="fas fa-user-plus"></i> Créer un compte</h2>
+        <form id="registerForm">
+            <div class="form-group">
+                <label>Nom complet</label>
+                <input type="text" required placeholder="Votre nom et prénom">
+            </div>
+            <div class="form-group">
+                <label>Numéro de téléphone</label>
+                <input type="tel" required placeholder="+509 XX XX XX XX">
+            </div>
+            <div class="form-group">
+                <label>Adresse email</label>
+                <input type="email" required placeholder="vous@email.com">
+            </div>
+            <div class="form-group">
+                <label>Mot de passe</label>
+                <input type="password" required placeholder="Au moins 6 caractères">
+            </div>
+            <div class="form-group">
+                <label>Confirmer le mot de passe</label>
+                <input type="password" required placeholder="Répétez le mot de passe">
+            </div>
+            <button type="submit" class="btn btn-orange" style="width:100%;">S'inscrire</button>
+            <div class="form-link">
+                Déjà un compte ? <a href="#" id="goToLogin">Cliquez ici pour se connecter</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Paiement -->
+<div class="modal" id="paymentModal">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <div id="paymentStep1">
+            <h2><i class="fas fa-truck"></i> Adresse de livraison</h2>
+            <form id="deliveryForm">
+                <div class="form-group">
+                    <label>Nom complet</label>
+                    <input type="text" required placeholder="Nom et prénom">
+                </div>
+                <div class="form-group">
+                    <label>Numéro de téléphone</label>
+                    <input type="tel" required placeholder="+509 XX XX XX XX">
+                </div>
+                <div class="form-group">
+                    <label>Ville / Commune</label>
+                    <input type="text" required placeholder="ex: Cap‑Haïtien">
+                </div>
+                <div class="form-group">
+                    <label>Adresse exacte / Indications</label>
+                    <textarea required rows="3" placeholder="Rue, quartier, repères..."></textarea>
+                </div>
+                <button type="button" class="btn btn-blue" style="width:100%; margin-top:15px;" id="goToPaymentMode">Continuer vers le paiement</button>
+            </form>
+        </div>
+
+        <div id="paymentStep2" style="display:none;">
+            <h2><i class="fas fa-credit-card"></i> Mode de paiement</h2>
+            <p style="margin-bottom:20px; text-align:center; font-size:17px;">Total de votre commande : <strong style="color:var(--oranj); font-size:20px;"><span id="finalTotal">0</span> HTG</strong></p>
+            
+            <div class="payment-option" data-method="visa">
+                <i class="fab fa-cc-visa"></i> Visa / Mastercard
+            </div>
+            <div class="payment-info" id="visa-info">
+                <strong>Paiement par carte bancaire :</strong>
+                Vous serez redirigé vers une page sécurisée pour saisir vos informations.
+            </div>
+
+            <div class="payment-option" data-method="natcash">
+                <i class="fas fa-mobile-alt"></i> Natcash
+            </div>
+            <div class="payment-info" id="natcash-info">
+                <strong>Paiement Natcash :</strong>
+                Envoyez le montant au numéro : <strong>40 04 9643</strong> ou <strong>44540832</strong>
+            </div>
+
+            <div class="payment-option" data-method="moncash">
+                <i class="fas fa-mobile-alt"></i> Moncash
+            </div>
+            <div class="payment-info" id="moncash-info">
+                <strong>Paiement Moncash :</strong>
+                Lien de paiement sécurisé s'ouvrira automatiquement. L'argent va directement sur votre compte vendeur Velix.
+            </div>
+
+            <button type="button" class="btn btn-green" style="width:100%; margin-top:25px;" id="validatePayment">Confirmer le paiement</button>
+            <button type="button" class="btn" style="width:100%; margin-top:12px; background:#ddd;" id="backToDelivery">Retour</button>
+        </div>
+
+        <div class="confirmation-box" id="confirmBox">
+            <i class="fas fa-check-circle"></i>
+            <h3 id="confirmTitle">COMMANDE ENREGISTRÉE !</h3>
+            <p id="confirmText"></p>
+            <p style="margin-top:15px; font-weight:500;">Livraison prévue sous 3 à 5 jours ouvrables à votre adresse.</p>
+            <button class="btn btn-blue" style="margin-top:20px;" id="closeConfirm">Fermer</button>
+        </div>
+    </div>
+</div>
+
+<!-- Pye Paj -->
+<footer id="contact">
+    <div class="footer-grid">
+        <div class="footer-col">
+            <h3>VELIX</h3>
+            <p>Votre boutique en ligne de confiance en Haïti. Achetez en toute sécurité, paiement sécurisé et livraison rapide chez vous.</p>
+        </div>
+        <div class="footer-col">
+            <h3>Contact</h3>
+            <p><i class="fas fa-map-marker-alt"></i> Cap‑Haïtien, Haïti</p>
+            <p><i class="fas fa-phone"></i> +509 40 04 9643 / 44540832</p>
+            <p><i class="fas fa-envelope"></i> Toussaintmarcofficial@gmail.com</p>
+        </div>
+        <div class="footer-col">
+            <h3>Moyens de paiement</h3>
+            <p><i class="fab fa-cc-visa"></i> Visa / Mastercard</p>
+            <p><i class="fas fa-wallet"></i> Natcash : 40 04 9643 / 44540832</p>
+            <p><i class="fas fa-wallet"></i> Moncash (Compte Vendeur)</p>
+        </div>
+    </div>
+    <div class="copyright">
+        © 2026 Velix - Tous droits réservés | Livraison partout en Haïti
+    </div>
+</footer>
+
+<script>
+let cart = [];
+let selectedPayment = null;
+
+// ⚠️ MONCASH CONFIG - METE ENFÒMASYON OU YO LA
+const MONCASH_CONFIG = {
+  merchantId: "METE_NIMEWO_VANDE_OU_LA",
+  apiKey: "METE_KLE_SEKRE_OU_LA",
+  urlNotification: "https://velix.ht/verifier-paiement-moncash.php",
+  urlRetour: "https://velix.ht/merci-commande"
+};
+
+// Eleman DOM
+const cartBtn = document.getElementById('cartBtn');
+const cartSidebar = document.getElementById('cartSidebar');
+const closeCart = document.getElementById('closeCart');
+const menuBtn = document.getElementById('menuBtn');
+const mainNav = document.getElementById('mainNav');
+const checkoutBtn = document.getElementById('checkoutBtn');
+const paymentModal = document.getElementById('paymentModal');
+const cartList = document.getElementById('cartList');
+const cartTotal = document.getElementById('cartTotal');
+const finalTotal = document.getElementById('finalTotal');
+const searchInput = document.getElementById('searchInput');
+const searchResults = document.getElementById('searchResults');
+const productCards = document.querySelectorAll('.product-card');
+
+// Menu & Navigasyon
+menuBtn.addEventListener('click', ()=> mainNav.classList.toggle('active'));
+cartBtn.addEventListener('click', ()=> cartSidebar.classList.add('open'));
+closeCart.addEventListener('click', ()=> cartSidebar.classList.remove('open'));
+
+// Fèmen Modal
+document.querySelectorAll('.close-modal').forEach(btn => {
+    btn.addEventListener('click', ()=>{
+        document.querySelectorAll('.modal').forEach(m => m.classList.remove('active'));
+        paymentModal.querySelectorAll('#paymentStep1, #paymentStep2, #confirmBox').forEach(el => el.style.display = 'none');
+        document.getElementById('paymentStep1').style.display = 'block';
+        selectedPayment = null;
+    });
+});
+
+// Lyen Ouvè Fèmen Kont
+document.getElementById('openLogin').addEventListener('click', e=>{e.preventDefault(); document.getElementById('loginModal').classList.add('active');});
+document.getElementById('openLogin2').addEventListener('click', e=>{e.preventDefault(); document.getElementById('loginModal').classList.add('active');});
+document.getElementById('openRegister').addEventListener('click', e=>{e.preventDefault(); document.getElementById('registerModal').classList.add('active');});
+document.getElementById('goToRegister').addEventListener('click', e=>{e.preventDefault(); document.getElementById('loginModal').classList.remove('active'); document.getElementById('registerModal').classList.add('active');});
+document.getElementById('goToLogin').addEventListener('click', e=>{e.preventDefault(); document.getElementById('registerModal').classList.remove('active'); document.getElementById('loginModal').classList.add('active');});
+
+// Fòm Kont
+document.getElementById('loginForm').addEventListener('submit', e=>{
+    e.preventDefault();
+    alert('✅ Connexion réussie ! Bienvenue sur Velix.');
+    document.getElementById('loginModal').classList.remove('active');
+});
+document.getElementById('registerForm').addEventListener('submit', e=>{
+    e.preventDefault();
+    alert('✅ Compte créé avec succès ! Vous pouvez maintenant vous connecter.');
+    document.getElementById('registerModal').classList.remove('active');
+});
+
+// 🧠 FONKSYON RECHÈCH LA NOUVO
+const allProducts = Array.from(productCards).map(card => ({
+    name: card.dataset.name,
+    element: card
+}));
+
+searchInput.addEventListener('input', function() {
+    const query = this.value.toLowerCase().trim();
+    searchResults.innerHTML = '';
+    
+    if(query.length < 2) {
+        searchResults.style.display = 'none';
+        productCards.forEach(card => card.style.display = 'block');
+        return;
+    }
+
+    const matches = allProducts.filter(p => p.name.includes(query));
+    
+    if(matches.length === 0) {
+        searchResults.innerHTML = '<div class="no-result">Aucun produit trouvé</div>';
+        searchResults.style.display = 'block';
+        productCards.forEach(card => card.style.display = 'none');
+        return;
+    }
+
+    matches.forEach(p => {
+        const div = document.createElement('div');
+        div.textContent = p.name;
+        div.addEventListener('click', () => {
+            searchInput.value = p.name;
+            searchResults.style.display = 'none';
+            document.querySelector('#boutique').scrollIntoView({behavior:'smooth'});
+            highlightProduct(p.element);
+        });
+        searchResults.appendChild(div);
+    });
+    searchResults.style.display = 'block';
+
+    // Montre sèlman pwodwi ki koresponn
+    productCards.forEach(card => {
+        card.style.display = card.dataset.name.includes(query) ? 'block' : 'none';
+    });
+});
+
+function highlightProduct(el) {
+    el.style.boxShadow = '0 0 0 3px var(--bleu), var(--lonbra-fò)';
+    setTimeout(() => el.style.boxShadow = 'var(--lonbra)', 2500);
+}
+
+// Fèmen rezilta rechèch lè klike andeyò
+document.addEventListener('click', (e) => {
+    if(!e.target.closest('.search-container')) searchResults.style.display = 'none';
+});
+
+// Panier Fonksyon
+document.querySelectorAll('.add-cart').forEach(btn => {
+    btn.addEventListener('click', ()=>{
+        const name = btn.dataset.name;
+        const price = parseInt(btn.dataset.price);
+        cart.push({name, price});
+        updateCart();
+        alert(`${name} ajouté au panier !`);
+    });
+});
+document.querySelectorAll('.buy-now').forEach(btn => {
+    btn.addEventListener('click', ()=>{
+        const name = btn.closest('.product-card').querySelector('.add-cart').dataset.name;
+        const price = parseInt(btn.closest('.product-card').querySelector('.add-cart').dataset.price);
+        cart.push({name, price});
+        updateCart();
+        cartSidebar.classList.add('open');
+    });
+});
+function updateCart(){
+    if(cart.length === 0){
+        cartList.innerHTML = `<p style="text-align:center; color:#888; padding:25px;">Votre panier est vide</p>`;
+        cartTotal.innerText = '0';
+        return;
+    }
+    cartList.innerHTML = '';
+    let total = 0;
+    cart.forEach((item, idx) => {
+        total += item.price;
+        cartList.innerHTML += `
+        <div class="cart-item">
+            <div class="cart-item-img"><i class="fas fa-shopping-bag"></i></div>
+            <div class="cart-item-info">
+                <div>${item.name}</div>
+                <div style="color:var(--oranj); font-weight:bold;">${item.price} HTG</div>
+            </div>
+            <span class="remove-item" onclick="removeItem(${idx})"><i class="fas fa-trash"></i></span>
+        </div>`;
+    });
+    cartTotal.innerText = total;
+    finalTotal.innerText = total;
+}
+function removeItem(idx){
+    cart.splice(idx,1);
+    updateCart();
+}
+
+// Pwosesis Kòmann
+checkoutBtn.addEventListener('click', ()=>{
+    if(cart.length === 0){ alert('Votre panier est vide !'); return; }
+    paymentModal.classList.add('active');
+    document.getElementById('paymentStep1').style.display = 'block';
+});
+document.getElementById('goToPaymentMode').addEventListener('click', ()=>{
+    if(!document.getElementById('deliveryForm').checkValidity()){ document.getElementById('deliveryForm').reportValidity(); return; }
+    document.getElementById('paymentStep1').style.display = 'none';
+    document.getElementById('paymentStep2').style.display = 'block';
+});
+document.getElementById('backToDelivery').addEventListener('click', ()=>{
+    document.getElementById('paymentStep2').style.display = 'none';
+    document.getElementById('paymentStep1').style.display = 'block';
+});
+
+// Chwazi Mòd Paiement
+document.querySelectorAll('.payment-option').forEach(opt =>{
+    opt.addEventListener('click', ()=>{
+        document.querySelectorAll('.payment-option').forEach(o=>o.classList.remove('active'));
+        document.querySelectorAll('.payment-info').forEach(i=>i.style.display='none');
+        opt.classList.add('active');
+        document.getElementById(opt.dataset.method+'-info').style.display='block';
+        selectedPayment = opt.dataset.method;
+    });
+});
+
+// Valide Paiement
+document.getElementById('validatePayment').addEventListener('click', async ()=>{
+    if(!selectedPayment){ alert('Choisissez un mode de paiement !'); return; }
+
+    const montant = parseInt(document.getElementById('finalTotal').innerText);
+    const produits = cart.map(i=>i.name).join(', ');
+    const refKoman = "VELIX-" + Date.now();
+
+    // Pwosesis Moncash
+    if(selectedPayment === 'moncash'){
+        if(!MONCASH_CONFIG.merchantId || !MONCASH_CONFIG.apiKey || MONCASH_CONFIG.merchantId.includes("METE_")){
+            alert("⚠️ Moncash pas encore configuré !\nAllez d'abord créer votre compte Vendeur chez Moncash puis mettez vos identifiants dans le code.\n\nEn attendant, vous pouvez utiliser les autres modes de paiement.");
+            showConfirmation("COMMANDE ENREGISTRÉE", `Vous avez acheté : <strong>${produits}</strong><br>Mode: Moncash (Vérification manuelle)<br>Veuillez envoyer la somme au numéro : <strong>40 04 9643 / 44540832</strong> et nous envoyer la preuve.`);
+            return;
+        }
+
+        try {
+            alert("🔄 Connexion à Moncash en cours...");
+            const reponse = await fetch("https://api.moncashhaiti.com/v1/paiement/initier", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({
+                    merchant_id: MONCASH_CONFIG.merchantId,
+                    montant: montant,
+                    reference: refKoman,
+                    description: "Commande Velix: "+produits.substring(0,100),
+                    callback_url: MONCASH_CONFIG.urlNotification,
+                    return_url: MONCASH_CONFIG.urlRetour
+                })
+            });
+
+            const resultat = await reponse.json();
+            if(resultat.ok && resultat.redirect_url){
+                window.location.href = resultat.redirect_url;
+                return;
+            } else {
+                throw new Error(resultat.message || "Erreur connexion Moncash");
+            }
+        } catch (erreur) {
+            alert("❌ Problème avec Moncash: " + erreur.message + "\nVérifiez vos identifiants ou utilisez un autre mode.");
+            return;
+        }
+    }
+
+    // Lòt Mòd
+    showConfirmation("COMMANDE ENREGISTRÉE !", `Vous avez acheté : <strong>${produits}</strong><br>Mode de paiement : ${selectedPayment.toUpperCase()}<br>Nous vérifions votre paiement et préparons votre commande.`);
+});
+
+function showConfirmation(title, text){
+    document.getElementById('confirmTitle').innerText = title;
+    document.getElementById('confirmText').innerHTML = text;
+    document.getElementById('paymentStep2').style.display = 'none';
+    document.getElementById('confirmBox').style.display = 'block';
+    cart = [];
+    updateCart();
+}
+
+document.getElementById('closeConfirm').addEventListener('click', ()=>{
+    paymentModal.classList.remove('active');
+    document.getElementById('confirmBox').style.display = 'none';
+});
+
+</script>
+
+</body>
+</html>
